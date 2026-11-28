@@ -5,6 +5,7 @@ import com.reparaciones.paginaweb.models.OrdenTrabajo;
 import com.reparaciones.paginaweb.repositories.EvaluacionRepository;
 import com.reparaciones.paginaweb.repositories.OrdenTrabajoRepository;
 import org.springframework.http.*;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -24,37 +25,53 @@ public class EvaluacionController {
     }
 
     @PostMapping
+    @Transactional
     public ResponseEntity<?> crearEvaluacion(@RequestBody Map<String, Object> datos) {
+        Integer idOrden;
+        Integer idTecnico;
         try {
-            EvaluacionModel evaluacion = new EvaluacionModel();
-            Integer idOrden = Integer.parseInt(datos.get("orden_trabajo_id").toString());
-
-            evaluacion.setOrdenTrabajoId(idOrden);
-            evaluacion.setTecnicoId(Integer.parseInt(datos.get("tecnico_id").toString()));
-            evaluacion.setProcesador(datos.get("procesador") != null ? datos.get("procesador").toString() : "");
-            evaluacion.setRam(datos.get("ram") != null ? datos.get("ram").toString() : "");
-            evaluacion.setAlmacenamiento(datos.get("almacenamiento") != null ? datos.get("almacenamiento").toString() : "");
-            evaluacion.setSistemaOperativo(datos.get("sistema_operativo") != null ? datos.get("sistema_operativo").toString() : "");
-            evaluacion.setDetallesRevision(datos.get("detalles_revision").toString());
-            evaluacion.setFechaEvaluacion(LocalDateTime.now());
-
-            EvaluacionModel saved = evaluacionRepository.save(evaluacion);
-
-            // 🔥 CAMBIO CLAVE: Mover la orden a EN_PROCESO
-            OrdenTrabajo orden = ordenTrabajoRepository.findById(idOrden).orElse(null);
-            if (orden != null) {
-                orden.setEstado("EN_PROCESO");
-                ordenTrabajoRepository.save(orden);
-            }
-
-            return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
-                "mensaje", "Evaluación guardada",
-                "id", saved.getId(),
-                "estadoOrden", "EN_PROCESO"
+            idOrden = Integer.valueOf(Objects.toString(datos.get("orden_trabajo_id"), ""));
+            idTecnico = Integer.valueOf(Objects.toString(datos.get("tecnico_id"), ""));
+        } catch (NumberFormatException e) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "La orden y el técnico son obligatorios y deben ser válidos."
             ));
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
+
+        String detalles = Objects.toString(datos.get("detalles_revision"), "").trim();
+        if (idOrden <= 0 || idTecnico <= 0 || detalles.isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "La orden, el técnico y el diagnóstico técnico son obligatorios."
+            ));
+        }
+
+        Optional<OrdenTrabajo> ordenEncontrada = ordenTrabajoRepository.findById(idOrden);
+        if (ordenEncontrada.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(
+                    "error", "No se encontró la orden de trabajo indicada."
+            ));
+        }
+
+        EvaluacionModel evaluacion = new EvaluacionModel();
+        evaluacion.setOrdenTrabajoId(idOrden);
+        evaluacion.setTecnicoId(idTecnico);
+        evaluacion.setProcesador(Objects.toString(datos.get("procesador"), ""));
+        evaluacion.setRam(Objects.toString(datos.get("ram"), ""));
+        evaluacion.setAlmacenamiento(Objects.toString(datos.get("almacenamiento"), ""));
+        evaluacion.setSistemaOperativo(Objects.toString(datos.get("sistema_operativo"), ""));
+        evaluacion.setDetallesRevision(detalles);
+        evaluacion.setFechaEvaluacion(LocalDateTime.now());
+
+        EvaluacionModel saved = evaluacionRepository.save(evaluacion);
+        OrdenTrabajo orden = ordenEncontrada.get();
+        orden.setEstado("EN_PROCESO");
+        ordenTrabajoRepository.save(orden);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+            "mensaje", "Evaluación guardada",
+            "id", saved.getId(),
+            "estadoOrden", "EN_PROCESO"
+        ));
     }
 
     @GetMapping
