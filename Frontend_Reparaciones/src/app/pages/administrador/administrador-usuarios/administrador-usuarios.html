@@ -132,7 +132,7 @@
 
   <!-- Modal Crear Usuario -->
   @if (mostrarModal) {
-    <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarModal()" (click)="$event.target === $event.currentTarget && cerrarModal()">
+    <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarModal()" (click)="$event.target === $event.currentTarget ? cerrarModal() : null">
       <div class="modal-contenido">
         <div
           style="

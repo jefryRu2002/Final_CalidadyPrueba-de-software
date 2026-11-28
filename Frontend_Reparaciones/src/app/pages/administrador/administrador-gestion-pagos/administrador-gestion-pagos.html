@@ -124,7 +124,7 @@
 
   <!-- Modal Detalle -->
   @if (modalAbierto && pagoSeleccionado) {
-    <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarDetalle()" (click)="$event.target === $event.currentTarget && cerrarDetalle()">
+    <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarDetalle()" (click)="$event.target === $event.currentTarget ? cerrarDetalle() : null">
       <div class="modal-card">
         
         <div class="modal-header">

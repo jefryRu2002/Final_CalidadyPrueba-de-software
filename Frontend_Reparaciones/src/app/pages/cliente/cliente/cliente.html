@@ -108,7 +108,7 @@
 
 <!-- Modal MFA -->
 @if (mostrarModalMFA) {
-  <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarModalMFA()" (click)="$event.target === $event.currentTarget && cerrarModalMFA()">
+  <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarModalMFA()" (click)="$event.target === $event.currentTarget ? cerrarModalMFA() : null">
     <div class="modal-content">
       
       <div class="modal-header">

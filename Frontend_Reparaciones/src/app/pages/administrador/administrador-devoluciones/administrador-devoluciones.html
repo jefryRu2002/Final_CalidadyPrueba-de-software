@@ -133,7 +133,7 @@
 
     <!-- Modal de Confirmación -->
     @if (mostrarModalConfirmacion) {
-        <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarModal()" (click)="$event.target === $event.currentTarget && cerrarModal()">
+        <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarModal()" (click)="$event.target === $event.currentTarget ? cerrarModal() : null">
             <div class="modal-confirmacion">
                 <div class="modal-icon">📧</div>
                 <h3>Confirmar Notificación</h3>

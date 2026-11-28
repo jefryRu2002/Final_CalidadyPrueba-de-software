@@ -100,7 +100,7 @@
 
 <!-- MODAL CREAR ORDEN -->
 @if (mostrarModalOrden) {
-    <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarModalOrden()" (click)="$event.target === $event.currentTarget && cerrarModalOrden()">
+    <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarModalOrden()" (click)="$event.target === $event.currentTarget ? cerrarModalOrden() : null">
         <div class="modal-card">
             <div class="modal-header">
                 <h3>📋 Crear Orden de Trabajo</h3>

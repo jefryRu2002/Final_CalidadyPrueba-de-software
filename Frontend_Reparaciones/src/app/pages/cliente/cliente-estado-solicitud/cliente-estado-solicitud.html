@@ -116,7 +116,7 @@
   }
 
   @if (reporteSeleccionado) {
-    <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarDetalle()" (click)="$event.target === $event.currentTarget && cerrarDetalle()">
+    <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarDetalle()" (click)="$event.target === $event.currentTarget ? cerrarDetalle() : null">
       <div class="modal-content">
         <div class="modal-header">
           <h2>📋 {{ reporteSeleccionado.codigo }}</h2>

@@ -68,7 +68,7 @@
 
 <!-- MODAL DE EVALUACIÓN -->
 @if (ticketSeleccionado) {
-    <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarEvaluacion()" (click)="$event.target === $event.currentTarget && cerrarEvaluacion()">
+    <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarEvaluacion()" (click)="$event.target === $event.currentTarget ? cerrarEvaluacion() : null">
         <div class="modal-card">
             <div class="modal-header">
                 <h2>🔍 Evaluación Técnica</h2>

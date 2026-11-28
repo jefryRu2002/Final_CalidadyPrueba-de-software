@@ -62,7 +62,7 @@
 </div>
 
 @if (ordenSeleccionada) {
-    <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarModal()" (click)="$event.target === $event.currentTarget && cerrarModal()">
+    <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarModal()" (click)="$event.target === $event.currentTarget ? cerrarModal() : null">
         <div class="modal-card">
             <div class="modal-header">
                 <h2>🧪 {{ ordenSeleccionada.ticket }}</h2>

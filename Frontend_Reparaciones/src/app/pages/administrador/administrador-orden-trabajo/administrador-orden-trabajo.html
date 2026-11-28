@@ -140,7 +140,7 @@
 
     <!-- Modal Editar -->
     @if (mostrarModalEditar) {
-        <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarModalEditar()" (click)="$event.target === $event.currentTarget && cerrarModalEditar()">
+        <div class="modal-overlay" tabindex="0" (keydown.escape)="cerrarModalEditar()" (click)="$event.target === $event.currentTarget ? cerrarModalEditar() : null">
             <div class="modal-card">
                 <div class="modal-header">
                     <h2>👨‍🔧 Cambiar técnico - {{ ordenSeleccionada.id }}</h2>
